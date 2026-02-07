@@ -1,0 +1,12 @@
+{
+  "total_students": 6607,
+  "avg_exam_score": 67.23565914938702,
+  "min_exam_score": 55.0,
+  "max_exam_score": 100.0,
+  "avg_attendance": 79.97744816104132,
+  "avg_hours_studied": 19.975329196306948,
+  "avg_sleep_hours": 7.029060087785682,
+  "avg_previous_scores": 75.07053125472983,
+  "avg_tutoring_sessions": 1.4937187831088239,
+  "avg_physical_activity": 2.9676101104888755
+}
