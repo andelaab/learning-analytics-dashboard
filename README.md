@@ -136,33 +136,3 @@ http://127.0.0.1:8000/docs
 cd frontend
 npm install
 npm run dev
-
-Frontend aplikacija:
-http://localhost:5173
-
-## 🧪 Tehnologije
-
-### Backend
-
-- Python
-- FastAPI
-- scikit-learn
-- TensorFlow / Keras
-- pandas, numpy, matplotlib, seaborn, joblib
-
-### Frontend
-
-- Vue 3
-- Vite (v5)
-- Vuetify
-- Axios
-
-## 📸 Screenshotovi
-
-### EDA – Analiza podataka
-
-![EDA Dashboard](docs/screenshots/dashboard_eda.png)
-
-### Predikcija – ML i DL
-
-![Predikcija](docs/screenshots/dashboard_predikcija.png)

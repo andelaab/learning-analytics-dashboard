@@ -21,7 +21,6 @@
       </v-card>
     </v-col>
 
-    <!-- NEW KPI: Avg Attendance -->
     <v-col cols="12" md="3">
       <v-card class="pa-4 kpi-card" color="teal-lighten-1" dark>
         <div class="text-h6">Avg Attendance</div>
@@ -35,7 +34,6 @@
       </v-card>
     </v-col>
 
-    <!-- NEW KPI: Avg Hours Studied -->
     <v-col cols="12" md="3">
       <v-card class="pa-4 kpi-card" color="indigo-lighten-1" dark>
         <div class="text-h6">Avg Hours Studied</div>
@@ -201,15 +199,18 @@
               </v-card>
             </v-col>
 
-            <!-- existing plot 2 -->
+            <!-- Graf 2 -->
             <v-col cols="12" md="6">
               <v-card class="pa-4">
-                <div class="text-h6 mb-2">RF Feature Importance</div>
+                <div class="text-h6 mb-2">
+                  Odnos vremena učenja i rezultata ispita
+                </div>
 
                 <v-skeleton-loader v-if="loadingPlots" type="image" />
+
                 <v-img
                   v-else
-                  :src="plotUrl(fiPlot)"
+                  :src="plotUrl(hoursPlot)"
                   cover
                   height="360"
                   class="rounded"
@@ -220,24 +221,27 @@
                 </v-img>
 
                 <v-alert
-                  v-if="!loadingPlots && !fiPlot"
+                  v-if="!loadingPlots && !hoursPlot"
                   class="mt-3"
                   type="info"
                   variant="tonal"
-                  text="Nisam našao graf u artifacts. Provjeri da postoji 'rf_feature_importance_top15.png'."
+                  text="Nisam našao graf. Provjeri da postoji 'eda_hours_vs_score.png'."
                 />
               </v-card>
             </v-col>
 
-            <!-- NEW plot 3: Heatmap -->
+            <!-- Graf 3 -->
             <v-col cols="12" md="6">
               <v-card class="pa-4">
-                <div class="text-h6 mb-2">Correlation Heatmap</div>
+                <div class="text-h6 mb-2">
+                  Povezanost atributa s rezultatom ispita
+                </div>
 
                 <v-skeleton-loader v-if="loadingPlots" type="image" />
+
                 <v-img
                   v-else
-                  :src="plotUrl(heatmapPlot)"
+                  :src="plotUrl(corrPlot)"
                   cover
                   height="360"
                   class="rounded"
@@ -248,39 +252,11 @@
                 </v-img>
 
                 <v-alert
-                  v-if="!loadingPlots && !heatmapPlot"
+                  v-if="!loadingPlots && !corrPlot"
                   class="mt-3"
                   type="info"
                   variant="tonal"
-                  text="Nisam našao graf. Provjeri da postoji 'eda_correlation_heatmap.png'."
-                />
-              </v-card>
-            </v-col>
-
-            <!-- NEW plot 4: Scatter -->
-            <v-col cols="12" md="6">
-              <v-card class="pa-4">
-                <div class="text-h6 mb-2">Hours Studied vs Exam Score</div>
-
-                <v-skeleton-loader v-if="loadingPlots" type="image" />
-                <v-img
-                  v-else
-                  :src="plotUrl(scatterPlot)"
-                  cover
-                  height="360"
-                  class="rounded"
-                >
-                  <template #placeholder>
-                    <v-skeleton-loader type="image" />
-                  </template>
-                </v-img>
-
-                <v-alert
-                  v-if="!loadingPlots && !scatterPlot"
-                  class="mt-3"
-                  type="info"
-                  variant="tonal"
-                  text="Nisam našao graf. Provjeri da postoji 'eda_scatter_hours_vs_score.png'."
+                  text="Nisam našao graf. Provjeri da postoji 'eda_correlation_with_score.png'."
                 />
               </v-card>
             </v-col>
@@ -298,29 +274,31 @@
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model.number="form.Hours_Studied"
-                      label="Hours Studied"
-                      type="number"
-                    />
-                  </v-col>
-                  <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model.number="form.Attendance"
-                      label="Attendance (%)"
+                      label="Sati učenja"
                       type="number"
                     />
                   </v-col>
 
                   <v-col cols="12" md="6">
                     <v-text-field
-                      v-model.number="form.Sleep_Hours"
-                      label="Sleep Hours"
+                      v-model.number="form.Attendance"
+                      label="Prisutnost na nastavi (%)"
                       type="number"
                     />
                   </v-col>
+
                   <v-col cols="12" md="6">
                     <v-text-field
                       v-model.number="form.Previous_Scores"
-                      label="Previous Scores"
+                      label="Prethodni rezultat"
+                      type="number"
+                    />
+                  </v-col>
+
+                  <v-col cols="12" md="6">
+                    <v-text-field
+                      v-model.number="form.Tutoring_Sessions"
+                      label="Broj instrukcija"
                       type="number"
                     />
                   </v-col>
@@ -329,43 +307,14 @@
                     <v-select
                       v-model="form.Motivation_Level"
                       :items="['Low', 'Medium', 'High']"
-                      label="Motivation Level"
-                    />
-                  </v-col>
-                  <v-col cols="12" md="6">
-                    <v-select
-                      v-model="form.Access_to_Resources"
-                      :items="['Low', 'Medium', 'High']"
-                      label="Access to Resources"
+                      label="Razina motivacije"
                     />
                   </v-col>
 
-                  <v-col cols="12" md="6">
-                    <v-select
-                      v-model="form.Parental_Involvement"
-                      :items="['Low', 'Medium', 'High']"
-                      label="Parental Involvement"
-                    />
-                  </v-col>
-                  <v-col cols="12" md="6">
-                    <v-select
-                      v-model="form.Internet_Access"
-                      :items="['Yes', 'No']"
-                      label="Internet Access"
-                    />
-                  </v-col>
-
-                  <v-col cols="12" md="6">
-                    <v-select
-                      v-model="form.Gender"
-                      :items="['Male', 'Female']"
-                      label="Gender"
-                    />
-                  </v-col>
                   <v-col cols="12" md="6">
                     <v-text-field
-                      v-model.number="form.Tutoring_Sessions"
-                      label="Tutoring Sessions"
+                      v-model.number="form.Sleep_Hours"
+                      label="Sati sna"
                       type="number"
                     />
                   </v-col>
@@ -414,7 +363,6 @@
                   </v-col>
                 </v-row>
 
-                <!-- WOW additions -->
                 <v-divider class="my-4" />
 
                 <div class="text-subtitle-1 mb-2">
@@ -470,9 +418,8 @@ const plots = ref([]);
 const loadingPlots = ref(true);
 
 const distPlot = ref("");
-const fiPlot = ref("");
-const heatmapPlot = ref("");
-const scatterPlot = ref("");
+const hoursPlot = ref("");
+const corrPlot = ref("");
 
 const predicting = ref(false);
 const predictError = ref("");
@@ -546,26 +493,15 @@ async function loadPlots() {
         (p) => p.includes("exam_score") && p.includes("distribution"),
       ) ||
       "";
+    hoursPlot.value =
+      plots.value.find((p) => p === "eda_hours_vs_score.png") || "";
 
-    fiPlot.value =
-      plots.value.find((p) => p === "rf_feature_importance_top15.png") ||
-      plots.value.find((p) => p.includes("feature_importance")) ||
-      "";
-
-    heatmapPlot.value =
-      plots.value.find((p) => p === "eda_correlation_heatmap.png") ||
-      plots.value.find((p) => p.includes("heatmap")) ||
-      "";
-
-    scatterPlot.value =
-      plots.value.find((p) => p === "eda_scatter_hours_vs_score.png") ||
-      plots.value.find((p) => p.includes("scatter") && p.includes("hours")) ||
-      "";
+    corrPlot.value =
+      plots.value.find((p) => p === "eda_correlation_with_score.png") || "";
   } catch (e) {
     distPlot.value = "";
-    fiPlot.value = "";
-    heatmapPlot.value = "";
-    scatterPlot.value = "";
+    hoursPlot.value = "";
+    corrPlot.value = "";
   } finally {
     loadingPlots.value = false;
   }

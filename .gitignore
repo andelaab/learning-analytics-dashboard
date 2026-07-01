@@ -1,0 +1,6 @@
+backend/artifacts/*.joblib
+backend/artifacts/*.keras
+
+backend/__pycache__/
+**/__pycache__/
+*.pycgit

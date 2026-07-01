@@ -76,16 +76,16 @@ def get_metrics():
 def predict(req: PredictRequest):
     sample_df = pd.DataFrame([req.model_dump()])
 
-    # RF (pipeline ima preprocessing)
+    
     rf_pred = float(rf_model.predict(sample_df)[0])
 
-    # DL (treba preprocessor)
+    
     x = preprocessor.transform(sample_df)
     if hasattr(x, "toarray"):
         x = x.toarray()
     dl_pred = float(dl_model.predict(x, verbose=0)[0][0])
 
-    # “clamp” u 0-100 da bude uredno za prikaz
+    
     rf_pred = float(np.clip(rf_pred, 0, 100))
     dl_pred = float(np.clip(dl_pred, 0, 100))
 
